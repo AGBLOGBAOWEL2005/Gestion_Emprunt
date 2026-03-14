@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="jumbotron bg-light p-5 rounded shadow-sm">
+        <h1 class="display-4">Bienvenue dans la Gestion Bibliothèque</h1>
+        <p class="lead">Tableau de bord des statistiques en temps réel.</p>
+        <hr class="my-4">
+
+        <div class="row text-center">
+            <div class="col-md-6">
+                <div class="card border-primary mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">Livres en Stock</h5>
+                        <p class="display-6 fw-bold">{{ nb_livres }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card border-success mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Auteur le plus actif</h5>
+                        <p class="card-text">
+                            <strong>{{ nom_auteur }}</strong>
+                            <span class="badge bg-success rounded-pill ml-2">{{ nb_livres_auteur }} livres</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% if request.session.isAdmin %}
+        <div class="alert alert-info mt-3">
+            Vous êtes connecté en tant qu'<strong>Administrateur</strong>.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card card-body">
+                <h5>Ajouter un Emprunt</h5>
+                <form action="{% url 'ajoutEmprunt' %}" method="post">
+                    {% csrf_token %}
+                    <label>Date de Retour :</label>
+                    <input class="form-control" type="date" name="dateRetour" required>
+
+                    <label class="mt-2">Livre :</label>
+                    <select name="livre" class="form-control" required>
+                        <option value="">-- Choisir un livre --</option>
+                        {% for livre in livres %}
+                            <option value="{{ livre.id }}">{{ livre.titre }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-dark w-100 mt-3">Enregistrer</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Date Emprunt</th>
+                        <th>Date Retour</th>
+                        <th>Livre</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in emprunts %}
+                    <tr>
+                        <td>{{ e.id }}</td>
+                        <td>{{ e.dateEmprunt|date:"d/m/Y" }}</td>
+                        <td>{{ e.dateRetour|date:"d/m/Y" }}</td>
+                        <td>{{ e.livre.titre }}</td>
+                        <td>
+                            <a href="{% url 'supEmprunt' e.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Supprimer ?')">Supprimer</a>
+                            <a href="{% url 'modifEmprunt' e.id %}" class="btn btn-sm btn-primary">Modifier</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="5" class="text-center">Aucun emprunt.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div>
+                {% if cats.has_previous %}
+                <a href="?page=1" class="btn btn-sm btn-dark">début</a>
+                <a href="?page={{ cats.previous_page_number }}" class="btn btn-sm btn-dark">préc</a>
+                {% endif %}
+
+                <span class="btn btn-sm btn-light disabled">{{ cats.number }}</span>
+
+                {% if cats.has_next %}
+                <a href="?page={{ cats.next_page_number }}" class="btn btn-sm btn-dark">suiv</a>
+                <a href="?page={{ cats.paginator.num_pages }}" class="btn btn-sm btn-dark">fin</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

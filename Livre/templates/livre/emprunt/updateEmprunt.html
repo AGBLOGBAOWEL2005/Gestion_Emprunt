@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Modifier l'Emprunt #{{ emprunt.id }}</h5>
+                </div>
+                <div class="card-body">
+                    <form action="{% url 'modifEmprunt' emprunt.id %}" method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Date de Retour actuelle :</label>
+                            <input type="date"
+                                   name="dateRetour"
+                                   class="form-control"
+                                   value="{{ emprunt.dateRetour|date:'Y-m-d' }}"
+                                   required>
+                            <small class="text-muted">Ancienne date : {{ emprunt.dateRetour|date:"d/m/Y" }}</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Livre :</label>
+                            <select name="livre" class="form-control" required>
+                                {% for l in livres %}
+                                    <option value="{{ l.id }}" {% if l.id == emprunt.livre.id %} selected {% endif %}>
+                                        {{ l.titre }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'listEmprunt' %}" class="btn btn-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-success">Enregistrer les modifications</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
